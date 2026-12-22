@@ -2,9 +2,12 @@ name: Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, apk-flutter-release]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -43,3 +46,14 @@ jobs:
         with:
           name: dev-routine
           path: build/dev-routine.apk
+
+      - name: Publicar APK (link direto)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete dev-routine --cleanup-tag -y || true
+          gh release create dev-routine build/dev-routine.apk \
+            --target "$GITHUB_SHA" \
+            --title "Dev Routine (Flutter)" \
+            --notes "APK do Dev Routine em Flutter. Os dados ficam só no celular. Baixe o dev-routine.apk abaixo e instale."
