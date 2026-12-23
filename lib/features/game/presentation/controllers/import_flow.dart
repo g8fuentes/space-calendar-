@@ -46,7 +46,7 @@ Future<String?> importDeviceCalendar(BuildContext context, WidgetRef ref, {Strin
     return switch (e.code) {
       'denied' => 'Sem a permissão de agenda não consigo ler seus eventos. Toque de novo e escolha Permitir.',
       'blocked' =>
-        'A permissão de agenda está bloqueada. Abra Configurações > Apps > Dev Routine > Permissões > Agenda e escolha Permitir.',
+        'A permissão de agenda está bloqueada. Abra Configurações > Apps > Dev Life > Permissões > Agenda e escolha Permitir.',
       _ => 'Não consegui ler a agenda do celular (${e.message ?? e.code}).',
     };
   } on MissingPluginException {

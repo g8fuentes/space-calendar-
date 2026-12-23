@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tela de abertura: fundo Kanagawa com o anjo no centro. -->
+<!-- Tela de abertura: fundo Tokyo Night Moon com o prompt no centro. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/splash_background" />
     <item>

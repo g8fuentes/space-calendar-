@@ -1,4 +1,4 @@
-# Dev Routine
+# Dev Life
 
 A rotina semanal do Guilherme Fuentes como a jornada de um dev em pixel art, subindo de nível
 dentro de um terminal na Matrix.
@@ -30,7 +30,7 @@ synthwave e breaks), gerada no próprio app.
 ### Opção 1: GitHub (sem instalar nada)
 
 1. A ação **Android APK** roda a cada envio para `main` (ou em *Actions → Android APK → Run workflow*).
-2. Ao terminar, baixe o artefato **dev-routine** e instale o `dev-routine.apk` no celular
+2. Ao terminar, baixe o artefato **dev-life** e instale o `dev-life.apk` no celular
    (permita "instalar apps de fontes desconhecidas").
 
 ### Opção 2: no seu computador

@@ -62,7 +62,7 @@ class _IntroScreenState extends ConsumerState<IntroScreen> {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text('DEV ROUTINE',
+                Text('DEV LIFE',
                     textAlign: TextAlign.center, style: PixelText.display(16, color: Kanagawa.carpYellow)),
                 const SizedBox(height: 4),
                 Text('Sua agenda vira uma jornada no terminal, e você é o dev subindo de nível dentro da Matrix.',

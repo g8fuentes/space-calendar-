@@ -40,20 +40,20 @@ jobs:
       - name: Gerar APK
         run: |
           flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk build/dev-routine.apk
+          cp build/app/outputs/flutter-apk/app-release.apk build/dev-life.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: dev-routine
-          path: build/dev-routine.apk
+          name: dev-life
+          path: build/dev-life.apk
 
       - name: Publicar APK (link direto)
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete dev-routine --cleanup-tag -y || true
-          gh release create dev-routine build/dev-routine.apk \
+          gh release delete dev-life --cleanup-tag -y || true
+          gh release create dev-life build/dev-life.apk \
             --target "$GITHUB_SHA" \
-            --title "Dev Routine (Flutter)" \
-            --notes "APK do Dev Routine em Flutter. Os dados ficam só no celular. Baixe o dev-routine.apk abaixo e instale."
+            --title "Dev Life (Flutter)" \
+            --notes "APK do Dev Life em Flutter. Os dados ficam só no celular. Baixe o dev-life.apk abaixo e instale."

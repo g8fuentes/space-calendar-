@@ -43,7 +43,7 @@ class _RotinaQuestAppState extends State<RotinaQuestApp> {
       final light = ref.watch(gameControllerProvider.select((s) => s.light));
       Kanagawa.light = light;
       return MaterialApp(
-        title: 'Dev Routine',
+        title: 'Dev Life',
         debugShowCheckedModeBanner: false,
         theme: buildKanagawaTheme(),
         home: KeyedSubtree(key: ValueKey(light), child: const _Root()),
