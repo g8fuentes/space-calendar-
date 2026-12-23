@@ -32,6 +32,47 @@ void main() {
       expect(r.info.skippedAllDay, 1);
     });
 
+    test('lê a agenda do celular (Calendar Provider) pelas mesmas regras', () {
+      int ms(DateTime d) => d.toUtc().millisecondsSinceEpoch;
+      final rows = <Map<Object?, Object?>>[
+        // Semanal sem DTEND, com duração no formato do Android.
+        {
+          'title': 'Academia',
+          'start': ms(DateTime(2026, 10, 19, 7)),
+          'duration': 'P3600S',
+          'allDay': false,
+          'rrule': 'FREQ=WEEKLY;BYDAY=MO,WE,FR'
+        },
+        {
+          'title': 'Reunião',
+          'start': ms(DateTime(2026, 10, 22, 14)),
+          'end': ms(DateTime(2026, 10, 22, 15, 30)),
+          'allDay': false
+        },
+        {'title': 'Feriado', 'start': DateTime.utc(2026, 10, 20).millisecondsSinceEpoch, 'allDay': true},
+        {
+          'title': 'Cancelado',
+          'start': ms(DateTime(2026, 10, 23, 9)),
+          'end': ms(DateTime(2026, 10, 23, 10)),
+          'status': 2
+        },
+        {
+          'title': 'Exceção',
+          'start': ms(DateTime(2026, 10, 21, 7)),
+          'end': ms(DateTime(2026, 10, 21, 8)),
+          'exception': true
+        },
+      ];
+      final r = parseIcs(deviceEventsToIcs(rows), now);
+      final missions = toMissions(r.events)..sort((a, b) => a.title.compareTo(b.title));
+      expect(missions.map((m) => m.title), ['Academia', 'Reunião']);
+      expect(missions[0].days, [0, 2, 4]);
+      expect((missions[0].start, missions[0].end), ('07:00', '08:00'));
+      expect(missions[1].days, [3]);
+      expect((missions[1].start, missions[1].end), ('14:00', '15:30'));
+      expect(r.info.skippedAllDay, 1);
+    });
+
     test('recusa o que não é .ics ou .cal', () {
       expect(parseCalendar('rotina.csv', 'titulo,dia\nLer,seg', now).error, isNotNull);
     });

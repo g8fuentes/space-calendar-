@@ -201,3 +201,50 @@ List<Mission> toMissions(List<ImportedEvent> list) {
   }
   return arr;
 }
+
+/// Monta um .ics com os eventos lidos da agenda do celular (Calendar Provider
+/// do Android), para passar pelas mesmas regras do arquivo importado.
+/// Cada item tem: title, start e end (milissegundos UTC), duration (RFC 2445,
+/// como P3600S), allDay, rrule, status (2 = cancelado) e exception.
+String deviceEventsToIcs(List<Map<Object?, Object?>> rows) {
+  final b = StringBuffer('BEGIN:VCALENDAR\n');
+  for (final r in rows) {
+    final startMs = r['start'];
+    if (startMs is! int) continue;
+    final start = DateTime.fromMillisecondsSinceEpoch(startMs, isUtc: true);
+    final allDay = r['allDay'] == true;
+    var endMs = r['end'] is int ? r['end'] as int : null;
+    if (endMs == null && r['duration'] is String) {
+      final d = _rfcDuration(r['duration'] as String);
+      if (d != null) endMs = startMs + d.inMilliseconds;
+    }
+    final title = (r['title'] as String? ?? '').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+    b.write('BEGIN:VEVENT\n');
+    b.write('SUMMARY:$title\n');
+    if (allDay) {
+      // Dia inteiro fica em meia-noite UTC no Android.
+      b.write('DTSTART;VALUE=DATE:${start.year}${two(start.month)}${two(start.day)}\n');
+    } else {
+      b.write('DTSTART:${_icsUtc(start)}\n');
+      if (endMs != null) b.write('DTEND:${_icsUtc(DateTime.fromMillisecondsSinceEpoch(endMs, isUtc: true))}\n');
+    }
+    final rrule = r['rrule'];
+    if (rrule is String && rrule.trim().isNotEmpty) b.write('RRULE:${rrule.trim()}\n');
+    if (r['status'] == 2) b.write('STATUS:CANCELLED\n');
+    if (r['exception'] == true) b.write('RECURRENCE-ID:1\n');
+    b.write('END:VEVENT\n');
+  }
+  b.write('END:VCALENDAR\n');
+  return b.toString();
+}
+
+String _icsUtc(DateTime d) => '${d.year}${two(d.month)}${two(d.day)}T${two(d.hour)}${two(d.minute)}${two(d.second)}Z';
+
+/// Duração RFC 2445 do Android: P3600S, PT1H30M, P1D, P1W.
+Duration? _rfcDuration(String v) {
+  final m =
+      RegExp(r'^[+-]?P(?:(\d+)W)?(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$').firstMatch(v.trim().toUpperCase());
+  if (m == null) return null;
+  int n(int i) => int.tryParse(m[i] ?? '') ?? 0;
+  return Duration(days: n(1) * 7 + n(2), hours: n(3), minutes: n(4), seconds: n(5));
+}

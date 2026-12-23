@@ -43,9 +43,10 @@ Future<void> _end(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('primeira vez pede o arquivo da agenda', (tester) async {
+  testWidgets('primeira vez pede a agenda do celular ou o arquivo', (tester) async {
     await _pump(tester, GameState.initial('2026-10-21'));
-    expect(find.text('IMPORTAR AGENDA (.ICS OU .ICAL)'), findsOneWidget);
+    expect(find.text('USAR A GOOGLE AGENDA DO CELULAR'), findsOneWidget);
+    expect(find.text('IMPORTAR ARQUIVO (.ICS OU .ICAL)'), findsOneWidget);
     await _end(tester);
   });
 

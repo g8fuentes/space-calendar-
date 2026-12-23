@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Ler a agenda do celular (Google Agenda sincronizada) para criar as missões -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
     <!-- Notificações no horário de cada missão -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />

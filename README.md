@@ -3,8 +3,10 @@
 A rotina semanal do Guilherme Fuentes como a jornada de um dev em pixel art, subindo de nível
 dentro de um terminal na Matrix.
 
-Importe a agenda num arquivo .ics ou .ical (no Google Agenda: Configurações > Importar e
-exportar > Exportar): cada evento com horário vira uma missão semanal. Cada semana o dev entra num
+Toque em **Usar a Google Agenda do celular**: o app pede só a permissão de Agenda do Android e lê
+os eventos da conta Google já sincronizada no aparelho, sem login nem arquivo. Sem a conta no
+celular, importe um arquivo .ics ou .ical (no Google Agenda: Configurações > Importar e exportar >
+Exportar). Cada evento com horário vira uma missão semanal. Cada semana o dev entra num
 destino novo: começa na pasta `~` da sua máquina, passa pela rede e pela nuvem e termina dentro da
 Matrix, sem fim. Cumprir metade das missões da semana explora o destino, e na segunda-feira o dev
 entra no próximo. Cada missão também dá pontos ao atributo da categoria dela (só atividade física

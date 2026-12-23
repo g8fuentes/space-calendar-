@@ -8,6 +8,10 @@ import '../controllers/import_flow.dart';
 import '../widgets/pixel_widgets.dart';
 import '../widgets/ui.dart';
 
+/// Como funciona a leitura da agenda do celular.
+const deviceHelp = 'Usar a Google Agenda do celular lê os eventos da conta Google que já está no aparelho. '
+    'O app só pede a permissão de Agenda do Android, e nada sai do celular.';
+
 /// Passo a passo para tirar o arquivo .ics do Google Agenda.
 const exportHelp = 'No computador, abra calendar.google.com, vá em Configurações > Importar e exportar > Exportar. '
     'Vem um .zip: descompacte e mande o arquivo .ics da sua agenda para o celular.';
@@ -46,12 +50,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             style: PixelText.body(15),
           ),
           const SizedBox(height: 6),
-          Text(exportHelp, style: PixelText.body(14, color: Kanagawa.springViolet1)),
+          Text(deviceHelp, style: PixelText.body(14, color: Kanagawa.springViolet1)),
           const SizedBox(height: 10),
           Align(
             alignment: Alignment.centerLeft,
             child: PixelButton(
-              label: s.missions.isEmpty ? 'Importar agenda (.ics ou .ical)' : 'Importar agenda atualizada',
+              label: s.missions.isEmpty ? 'Usar a Google Agenda do celular' : 'Atualizar da Google Agenda do celular',
+              onPressed: () async {
+                final err = await importDeviceCalendar(context, ref);
+                if (mounted) setState(() => _importError = err);
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text('Sem a conta no celular? $exportHelp', style: PixelText.body(14, color: Kanagawa.springViolet1)),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: PixelButton(
+              label: 'Importar arquivo (.ics ou .ical)',
+              dense: true,
               onPressed: () async {
                 final err = await importCalendar(context, ref);
                 if (mounted) setState(() => _importError = err);

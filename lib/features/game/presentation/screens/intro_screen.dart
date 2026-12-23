@@ -9,7 +9,7 @@ import '../controllers/import_flow.dart';
 import '../widgets/explore_scene.dart';
 import '../widgets/pixel_widgets.dart';
 import '../widgets/ui.dart';
-import 'settings_screen.dart' show exportHelp;
+import 'settings_screen.dart' show deviceHelp, exportHelp;
 
 /// Primeira tela: nome, profissão e a agenda (.ics ou .ical).
 class IntroScreen extends ConsumerStatefulWidget {
@@ -30,7 +30,7 @@ class _IntroScreenState extends ConsumerState<IntroScreen> {
     super.dispose();
   }
 
-  Future<void> _start() async {
+  Future<void> _start({bool fromDevice = false}) async {
     final n = _name.text.trim();
     if (n.isEmpty) {
       setState(() => _error = 'Escreva o nome do personagem antes de continuar.');
@@ -41,7 +41,9 @@ class _IntroScreenState extends ConsumerState<IntroScreen> {
       _error = null;
       _busy = true;
     });
-    final err = await importCalendar(context, ref, heroName: n);
+    final err = fromDevice
+        ? await importDeviceCalendar(context, ref, heroName: n)
+        : await importCalendar(context, ref, heroName: n);
     if (mounted) {
       setState(() {
         _busy = false;
@@ -78,14 +80,20 @@ class _IntroScreenState extends ConsumerState<IntroScreen> {
                       onSubmitted: (_) => _start(),
                     ),
                     const SizedBox(height: 8),
-                    PixelButton(label: 'Importar agenda (.ics ou .ical)', onPressed: _busy ? null : _start),
+                    PixelButton(
+                        label: 'Usar a Google Agenda do celular',
+                        onPressed: _busy ? null : () => _start(fromDevice: true)),
+                    const SizedBox(height: 8),
+                    PixelButton(
+                        label: 'Importar arquivo (.ics ou .ical)', dense: true, onPressed: _busy ? null : _start),
                     ErrorText(_error),
                     const SizedBox(height: 14),
                     Container(
                       color: Kanagawa.sumiInk0,
                       padding: const EdgeInsets.all(12),
                       child: Text(
-                        '$exportHelp\n\n'
+                        '$deviceHelp\n\n'
+                        'Sem a conta no celular? $exportHelp\n\n'
                         'Cada evento com horário vira uma missão semanal.\n\n'
                         'Cada semana o dev entra num destino novo: começa na pasta ~ da sua máquina, passa pela '
                         'rede e pela nuvem e termina dentro da Matrix, sem fim. Cumpra metade das missões da '
